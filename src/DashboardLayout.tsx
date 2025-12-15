@@ -68,10 +68,20 @@ const DashboardLayout: React.FC = () => {
             textAlign: "center",
             lineHeight: "32px",
             color: "white",
+            marginBottom: "5rem",
           }}
         >
-          <PieChartOutlined style={{ marginRight: ".5rem" }} />
-          {collapsed ? "D" : "Contoh Dashboard"}
+          <PieChartOutlined style={{ fontSize: 30 }} />
+          {collapsed ? (
+            ""
+          ) : (
+            <div>
+              <p style={{ margin: 0, fontWeight: "bold" }}>Contoh Dashboard</p>
+              <p style={{ margin: -10, fontSize: 12 }}>
+                Oleh Adi Sakti Almajid
+              </p>
+            </div>
+          )}
         </div>
         <Menu
           theme="dark"
@@ -87,7 +97,7 @@ const DashboardLayout: React.FC = () => {
         {/* Header */}
         <Header style={{ padding: 0, background: colorBgContainer }}>
           <h1 style={{ marginLeft: 24, fontSize: "1.5em" }}>
-            Contoh Dashboard Dengan Menggunakan API TMAT
+            Contoh Dashboard Menggunakan API TMAT
           </h1>
         </Header>
 

@@ -100,7 +100,7 @@ const DataPage: React.FC = () => {
         }
       );
       setStations(response.data);
-      message.success("Daftar stasiun berhasil dimuat.");
+      // message.success("Daftar stasiun berhasil dimuat.");
     } catch (error) {
       message.error("Gagal mengambil daftar stasiun. Cek API Key Anda.");
       console.error(error);
@@ -147,8 +147,14 @@ const DataPage: React.FC = () => {
       stationCode: formData.stationCode || undefined,
       village: formData.village || undefined,
       location: formData.location || undefined,
-      minWaterLevel: formData.minWaterLevel || undefined,
-      maxWaterLevel: formData.maxWaterLevel || undefined,
+      minWaterLevel:
+        formData.minWaterLevel !== null && formData.minWaterLevel !== undefined
+          ? formData.minWaterLevel
+          : undefined,
+      maxWaterLevel:
+        formData.maxWaterLevel !== null && formData.maxWaterLevel !== undefined
+          ? formData.maxWaterLevel
+          : undefined,
       limit: pageSize,
       page: current,
       orderBy: "timestamp",
@@ -254,20 +260,19 @@ const DataPage: React.FC = () => {
   // --- 5. RENDER KOMPONEN ---
   return (
     <>
-      <Title level={2}>📊 Data Sensor TMAT</Title>
+      <Title level={2}>Data TMAT</Title>
 
       {/* Bagian Input API Key */}
       <div
         style={{
           marginBottom: 24,
           padding: 24,
-          border: "1px solid #ffccc7",
-          background: "#fff0f6",
+          border: "1px solid #f0f0f0",
           borderRadius: 8,
         }}
       >
         <Title level={4} style={{ marginTop: 0 }}>
-          🔑 Autentikasi API
+          Autentikasi API
         </Title>
         <Row gutter={16}>
           <Col span={24}>
@@ -282,7 +287,7 @@ const DataPage: React.FC = () => {
               onChange={(e) => setApiKey(e.target.value)}
               style={{ width: "100%" }}
             />
-            <p style={{ marginTop: 8, color: "#f5222d", fontSize: "0.9em" }}>
+            <p style={{ marginTop: 8, fontSize: "0.9em" }}>
               *Memasukkan API Key yang valid akan otomatis memuat daftar
               stasiun.
             </p>
