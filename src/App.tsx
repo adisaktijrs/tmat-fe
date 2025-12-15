@@ -1,35 +1,54 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import DashboardLayout from "./DashboardLayout";
+import DataPage from "./pages/DataPage";
+import DownloadPage from "./pages/DownloadPage";
+import { ConfigProvider } from "antd";
 
-function App() {
-  const [count, setCount] = useState(0)
-
+const App: React.FC = () => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    // Gunakan ConfigProvider Ant Design untuk tema dan konfigurasi global
+    <ConfigProvider
+      theme={{
+        token: {
+          colorPrimary: "#1890ff", // Contoh: Warna primer biru Ant Design
+        },
+      }}
+    >
+      <BrowserRouter>
+        <Routes>
+          {/* Route utama menggunakan DashboardLayout. 
+            Semua Route di dalamnya akan di-render di dalam <Outlet /> di DashboardLayout.
+          */}
+          <Route path="/" element={<DashboardLayout />}>
+            {/* Route Default: Arahkan '/' ke '/data'
+             */}
+            <Route index element={<Navigate to="/data" replace />} />
 
-export default App
+            {/* Route untuk halaman Data
+             */}
+            <Route path="data" element={<DataPage />} />
+
+            {/* Route untuk halaman Download
+             */}
+            <Route path="download" element={<DownloadPage />} />
+
+            {/* Opsional: Halaman 404
+             */}
+            <Route
+              path="*"
+              element={
+                <div style={{ padding: 50, textAlign: "center" }}>
+                  <h1>404 | Halaman Tidak Ditemukan</h1>
+                  <p>Silakan kembali ke menu Data.</p>
+                </div>
+              }
+            />
+          </Route>
+        </Routes>
+      </BrowserRouter>
+    </ConfigProvider>
+  );
+};
+
+export default App;
